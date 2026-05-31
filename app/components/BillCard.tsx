@@ -1,6 +1,7 @@
 "use client";
 
 import { Bill } from "@/app/lib/billGenerator";
+import { getProductImageSvg } from "@/app/lib/productImage";
 
 interface BillCardProps {
   bill: Bill;
@@ -92,10 +93,9 @@ export default function BillCard({ bill, index }: BillCardProps) {
                 <div className="w-[68px] h-[68px] flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.product.image}
+                    src={getProductImageSvg(item.product.brand, item.product.category)}
                     alt={item.product.name}
-                    crossOrigin="anonymous"
-                    className="w-full h-full object-contain p-1"
+                    className="w-full h-full object-contain"
                   />
                 </div>
 
