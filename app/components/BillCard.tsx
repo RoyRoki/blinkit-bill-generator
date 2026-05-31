@@ -92,8 +92,9 @@ export default function BillCard({ bill, index }: BillCardProps) {
                 <div className="w-[68px] h-[68px] flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`/api/proxy?url=${encodeURIComponent(item.product.image)}`}
+                    src={item.product.image}
                     alt={item.product.name}
+                    crossOrigin="anonymous"
                     className="w-full h-full object-contain p-1"
                   />
                 </div>

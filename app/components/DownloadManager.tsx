@@ -30,7 +30,7 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
     const el = document.getElementById(`bill-${bill.id}`);
     if (!el) throw new Error("Bill element not found");
 
-    // Wait for images inside the bill to fully load before capturing
+    // Wait for all images to finish loading
     const imgs = Array.from(el.querySelectorAll("img"));
     await Promise.allSettled(
       imgs.map(
@@ -43,35 +43,20 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
       )
     );
 
-    const html2canvas = (await import("html2canvas")).default;
-    const canvas = await html2canvas(el, {
-      scale: 3,
-      useCORS: false,
-      allowTaint: true,
+    // html-to-image uses native browser rendering — supports modern CSS (oklab, etc.)
+    const { toPng } = await import("html-to-image");
+    const dataUrl = await toPng(el, {
+      pixelRatio: 3,
       backgroundColor: "#ffffff",
-      logging: false,
-      imageTimeout: 10000,
+      fetchRequestInit: { cache: "force-cache" },
     });
 
-    // Convert to blob and use URL.createObjectURL for reliable cross-browser download
-    await new Promise<void>((resolve, reject) => {
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) { reject(new Error("Canvas toBlob failed")); return; }
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = `blinkit-bill-${index + 1}-${bill.orderNumber}.png`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          resolve();
-        },
-        "image/png",
-        1.0
-      );
-    });
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = `blinkit-bill-${index + 1}-${bill.orderNumber}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }, []);
 
   const handleDownloadAll = useCallback(async () => {
