@@ -46,11 +46,11 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
     const html2canvas = (await import("html2canvas")).default;
     const canvas = await html2canvas(el, {
       scale: 3,
-      useCORS: true,
-      allowTaint: false,
+      useCORS: false,
+      allowTaint: true,
       backgroundColor: "#ffffff",
       logging: false,
-      imageTimeout: 8000,
+      imageTimeout: 10000,
     });
 
     // Convert to blob and use URL.createObjectURL for reliable cross-browser download
