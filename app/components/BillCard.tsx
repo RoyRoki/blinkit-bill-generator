@@ -1,7 +1,6 @@
 "use client";
 
 import { Bill } from "@/app/lib/billGenerator";
-import Image from "next/image";
 
 interface BillCardProps {
   bill: Bill;
@@ -90,13 +89,13 @@ export default function BillCard({ bill, index }: BillCardProps) {
             return (
               <div key={i} className="flex gap-3">
                 {/* Product image */}
-                <div className="w-[68px] h-[68px] flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 relative">
-                  <Image
+                <div className="w-[68px] h-[68px] flex-shrink-0 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={item.product.image}
                     alt={item.product.name}
-                    fill
-                    className="object-contain p-1"
-                    unoptimized
+                    crossOrigin="anonymous"
+                    className="w-full h-full object-contain p-1"
                   />
                 </div>
 
