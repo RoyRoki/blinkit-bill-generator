@@ -44,10 +44,13 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
     );
 
     // html-to-image uses native browser rendering — supports modern CSS (oklab, etc.)
+    // imagePlaceholder: if any image 404s, render a light-gray box instead of crashing
+    const PLACEHOLDER = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN8/8BQDwADhQGAWjR9awAAAABJRU5ErkJggg==";
     const { toPng } = await import("html-to-image");
     const dataUrl = await toPng(el, {
       pixelRatio: 3,
       backgroundColor: "#ffffff",
+      imagePlaceholder: PLACEHOLDER,
       fetchRequestInit: { cache: "force-cache" },
     });
 
