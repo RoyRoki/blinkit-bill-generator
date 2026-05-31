@@ -115,10 +115,10 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
           </div>
         )}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {/* Count selector */}
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <span className="text-sm text-gray-600 font-medium">Bills:</span>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            <span className="text-sm text-gray-600 font-medium hidden sm:inline">Bills:</span>
             <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
               <button
                 onClick={() => setCount((c) => Math.max(1, c - 1))}
@@ -127,7 +127,7 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
               >
                 −
               </button>
-              <span className="w-8 text-center text-sm font-semibold text-black">{count}</span>
+              <span className="w-7 text-center text-sm font-semibold text-black">{count}</span>
               <button
                 onClick={() => setCount((c) => Math.min(20, c + 1))}
                 disabled={isDownloading || isGenerating}
@@ -136,14 +136,14 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
                 +
               </button>
             </div>
-            <span className="text-xs text-gray-400">(1–20)</span>
+            <span className="text-xs text-gray-400 hidden sm:inline">(1–20)</span>
           </div>
 
           {/* Generate button */}
           <button
             onClick={handleGenerate}
             disabled={isDownloading || isGenerating}
-            className="flex-1 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-semibold transition-all active:scale-95 disabled:opacity-40"
+            className="flex-1 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-semibold transition-all active:scale-95 disabled:opacity-40 whitespace-nowrap"
           >
             {isGenerating ? "Generating…" : "Generate"}
           </button>
@@ -152,7 +152,7 @@ export default function DownloadManager({ onBillsGenerated, currentBills }: Down
           <button
             onClick={handleDownloadAll}
             disabled={isDownloading || isGenerating || currentBills.length === 0}
-            className="flex-1 h-10 rounded-xl bg-[#F5A623] hover:bg-[#e0951f] text-white text-sm font-semibold transition-all active:scale-95 disabled:opacity-40 flex items-center justify-center gap-2"
+            className="flex-1 h-10 rounded-xl bg-[#F5A623] hover:bg-[#e0951f] text-white text-sm font-semibold transition-all active:scale-95 disabled:opacity-40 flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
             {isDownloading ? (
               <>
